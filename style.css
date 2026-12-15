@@ -124,6 +124,97 @@ h1 { margin: 0 0 12px; font-size: clamp(42px, 5vw, 66px); line-height: 1.15; let
 #message { margin: 0 0 20px; color: #718074; font-size: 14px; }
 #message.status-error { color: #a34a37; }
 
+.cart-section {
+  margin-top: 52px;
+  padding: 28px;
+  border-radius: 20px;
+  background: #f5f1e8;
+}
+.cart-section h2 { margin: 0; color: #354536; font-size: 24px; letter-spacing: -.06em; }
+.cart-description { margin: 8px 0 24px; color: #7d8776; font-size: 13px; }
+.cart-list { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.cart-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid #d8dfd1;
+  border-radius: 14px;
+  background: #fffefa;
+  box-shadow: 0 2px 8px rgba(53, 69, 54, .045);
+}
+.cart-item-info { min-width: 0; }
+.cart-item-name { overflow-wrap: anywhere; margin: 0 0 6px; color: #354536; font-size: 15px; font-weight: 700; }
+.cart-item-price { color: #74866b; font-size: 13px; font-weight: 600; }
+.quantity-control {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px;
+  border: 1px solid #d8dfd1;
+  border-radius: 14px;
+  background: #fffefa;
+}
+.quantity-button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 11px;
+  background: #a3ad96;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 20px;
+  line-height: 1;
+  transition: background-color .2s ease, transform .2s ease;
+}
+.quantity-button:hover:not(:disabled) { transform: translateY(-1px); background: #899780; }
+.quantity-button:disabled { cursor: not-allowed; opacity: .48; }
+.cart-quantity { min-width: 22px; color: #354536; font-size: 14px; font-weight: 700; text-align: center; }
+.cart-remove {
+  min-width: 62px;
+  min-height: 44px;
+  padding: 0 15px;
+  border: 0;
+  border-radius: 11px;
+  background: #f1e9df;
+  color: #866a59;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background-color .2s ease, transform .2s ease;
+}
+.cart-remove:hover { transform: translateY(-1px); background: #e7dacc; }
+.cart-empty {
+  padding: 18px 16px;
+  border: 1px dashed #cbd4c3;
+  border-radius: 14px;
+  background: rgba(255, 254, 250, .72);
+  color: #718074;
+  font-size: 13px;
+  text-align: center;
+}
+.cart-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0 0;
+  padding: 17px 18px;
+  border-radius: 14px;
+  background: #e5ebdf;
+  color: #354536;
+  font-size: 14px;
+}
+.cart-total strong { color: #354536; font-size: 21px; font-weight: 700; }
+.cart-section button:focus-visible { outline-color: #74866b; }
+
 .about { display: flex; align-items: center; gap: 35px; margin-bottom: 100px; padding: 52px 60px; background: #e8eee1; }
 .about-star { color: #c88968; font-size: 59px; }
 .about .section-label { margin-bottom: 12px; }
@@ -162,11 +253,24 @@ footer p { margin: 9px 0 0; color: #a8b8a9; font-size: 10px; }
   .footer-inner { align-items: start; flex-direction: column; }
 }
 
+@media (max-width: 480px) {
+  .cart-section { margin-top: 40px; padding: 18px 16px; border-radius: 16px; }
+  .cart-section h2 { font-size: 22px; }
+  .cart-description { margin-bottom: 18px; }
+  .cart-item { grid-template-columns: minmax(0, 1fr) auto; gap: 12px; padding: 14px; }
+  .cart-item-info { grid-column: 1 / -1; }
+  .quantity-control { grid-column: 1; justify-self: start; gap: 6px; }
+  .quantity-button { width: 44px; height: 44px; }
+  .cart-remove { grid-column: 2; justify-self: end; min-height: 44px; }
+  .cart-total { padding: 15px; }
+  .cart-total strong { font-size: 19px; }
+}
+
 @media (min-width: 800px) {
   .products { grid-template-columns: repeat(3, 1fr); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto; }
-  .product-icon, .product-photo, .search-input-wrap, .search-submit, .search-reset { transition: none; }
+  .product-icon, .product-photo, .search-input-wrap, .search-submit, .search-reset, .quantity-button, .cart-remove { transition: none; }
 }

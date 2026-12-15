@@ -23,9 +23,18 @@ function setMessage(text, isError = false) {
 
 function renderEmptyCart() {
   const emptyMessage = document.createElement("li");
+  emptyMessage.className = "cart-empty";
   emptyMessage.textContent = "장바구니가 비어 있습니다.";
   cartList.replaceChildren(emptyMessage);
-  summary.textContent = "";
+  renderSummary(0);
+}
+
+function renderSummary(total) {
+  const label = document.createElement("span");
+  label.textContent = "총 상품 금액";
+  const amount = document.createElement("strong");
+  amount.textContent = `${priceFormatter.format(total)}원`;
+  summary.replaceChildren(label, amount);
 }
 
 function createProductCard(product, onAddToCart) {
@@ -130,34 +139,62 @@ async function loadProducts() {
         ...state.cart.map((item) => {
           const product = productsById.get(item.productId);
           const row = document.createElement("li");
+          row.className = "cart-item";
+          const info = document.createElement("div");
+          info.className = "cart-item-info";
+          const name = document.createElement("p");
+          name.className = "cart-item-name";
+          name.textContent = product.name;
           const description = document.createElement("span");
-          description.textContent = `${product.name} · ${priceFormatter.format(product.price)}원`;
+          description.className = "cart-item-price";
+          description.textContent = `${priceFormatter.format(product.price)}원`;
+          info.append(name, description);
 
-          const quantityLabel = document.createElement("label");
-          quantityLabel.textContent = `${product.name} 수량 `;
-          const quantityInput = document.createElement("input");
-          quantityInput.type = "number";
-          quantityInput.min = String(MIN_QTY);
-          quantityInput.max = String(MAX_QTY);
-          quantityInput.step = "1";
-          quantityInput.value = String(item.quantity);
-          quantityLabel.append(quantityInput);
-          quantityInput.addEventListener("change", () => {
-            update(() => setQuantity(state.cart, item.productId, Number(quantityInput.value)));
+          const quantityControls = document.createElement("div");
+          quantityControls.className = "quantity-control";
+          quantityControls.setAttribute("role", "group");
+          quantityControls.setAttribute("aria-label", `${product.name} 수량`);
+          const decreaseButton = document.createElement("button");
+          decreaseButton.className = "quantity-button";
+          decreaseButton.type = "button";
+          decreaseButton.textContent = "−";
+          decreaseButton.setAttribute("aria-label", `${product.name} 수량 줄이기`);
+          decreaseButton.disabled = item.quantity <= MIN_QTY;
+          decreaseButton.addEventListener("click", () => {
+            update(() => setQuantity(state.cart, item.productId, item.quantity - 1));
           });
+          const quantity = document.createElement("output");
+          quantity.className = "cart-quantity";
+          quantity.textContent = String(item.quantity);
+          const increaseButton = document.createElement("button");
+          increaseButton.className = "quantity-button";
+          increaseButton.type = "button";
+          increaseButton.textContent = "+";
+          increaseButton.setAttribute("aria-label", `${product.name} 수량 늘리기`);
+          increaseButton.disabled = item.quantity >= MAX_QTY;
+          increaseButton.addEventListener("click", () => {
+            update(() => setQuantity(state.cart, item.productId, item.quantity + 1));
+          });
+          quantityControls.append(decreaseButton, quantity, increaseButton);
 
           const removeButton = document.createElement("button");
+          removeButton.className = "cart-remove";
           removeButton.type = "button";
-          removeButton.textContent = `${product.name} 삭제`;
+          removeButton.textContent = "삭제";
+          removeButton.setAttribute("aria-label", `${product.name} 삭제`);
           removeButton.addEventListener("click", () => {
             update(() => removeItem(state.cart, item.productId));
           });
 
-          row.append(description, quantityLabel, removeButton);
+          row.append(info, quantityControls, removeButton);
           return row;
         }),
       );
-      summary.textContent = "";
+      const total = state.cart.reduce(
+        (sum, item) => sum + productsById.get(item.productId).price * item.quantity,
+        0,
+      );
+      renderSummary(total);
     }
 
     function update(change) {
