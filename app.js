@@ -14,6 +14,7 @@ import {
 
 const productList = document.querySelector("#products");
 const message = document.querySelector("#message");
+const count = document.querySelector("#count");
 const searchInput = document.querySelector("#search");
 const searchForm = document.querySelector("#product-search-form");
 const resetButton = document.querySelector("#reset");
@@ -135,6 +136,7 @@ async function loadProducts() {
     const productsById = new Map(originalProducts.map((product) => [product.id, product]));
 
     function renderProducts(productsToRender) {
+      count.textContent = `상품 ${productsToRender.length}개`;
       productList.replaceChildren(
         ...productsToRender.map((product) =>
           createProductCard(product, () => update(() => addItem(state.cart, product.id))),
