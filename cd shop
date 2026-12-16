@@ -1,0 +1,124 @@
+[33mcommit 441ea98553f9136638e77c34e61ab4d211cd0567[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m
+Merge: 0e361f1 014f72e
+Author: AYOUNG2107 <ashiny0107@gmail.com>
+Date:   Wed Dec 16 11:08:39 2026 +0900
+
+    Merge pull request #1 from AYOUNG2107/feature/search-count
+    
+    상품 검색 결과 수 표시
+
+[33mcommit 014f72ed43d81ab56a1a112c0201bdddb20abee6[m
+Author: 오미영 <secuni0101@gmail.com>
+Date:   Wed Dec 16 10:40:54 2026 +0900
+
+    검색: 결과 수 표시
+
+[33mcommit 0e361f1e9fabc620a341583375f43ae9c0c1954d[m
+Author: 오미영 <secuni0101@gmail.com>
+Date:   Wed Dec 16 09:27:02 2026 +0900
+
+    Implement cart persistence with load and save functionality
+
+[33mcommit 984e21b9760aa9f4c724506228a00c6b1491d96a[m
+Author: 오미영 <secuni0101@gmail.com>
+Date:   Tue Dec 15 14:49:18 2026 +0900
+
+    가격: 소계, 배송비, 합계 계산
+    
+    Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
+
+[33mcommit 5b092210cb7252d47bf9cf9b9a648141c2845328[m
+Author: 오미영 <secuni0101@gmail.com>
+Date:   Tue Dec 15 14:27:39 2026 +0900
+
+    장바구니와 가격 추가
+
+[33mcommit bcee05be80b8f1d9d2a6029d3ca925336078d9e9[m
+Author: 오미영 <secuni0101@gmail.com>
+Date:   Tue Dec 15 14:00:13 2026 +0900
+
+    장바구니 디자인 변경
+
+[33mcommit 460929b3651b273be8f0ead65ad42c2f282dd162[m
+Author: 오미영 <secuni0101@gmail.com>
+Date:   Tue Dec 15 13:53:52 2026 +0900
+
+    Implement cart functionality with add, remove, and update item quantity features
+
+[33mcommit d216dec3d974c15a45fd0f892b7531b1f93656ba[m
+Author: 오미영 <secuni0101@gmail.com>
+Date:   Tue Dec 15 13:24:13 2026 +0900
+
+    검색: 상품명 부분 검색 추가
+    
+    Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
+
+[33mcommit d72015dfa3bd59845cab9ec8041d108370533ce7[m
+Author: 오미영 <secuni0101@gmail.com>
+Date:   Tue Dec 15 11:28:44 2026 +0900
+
+    바람상점 웹사이트 수정
+
+[33mcommit d001e775451e9558113fd31aa3fb19d9e1ce1482[m
+Author: 오미영 <secuni0101@gmail.com>
+Date:   Tue Dec 15 09:56:48 2026 +0900
+
+    Update pouch product image
+    
+    Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
+
+[33mcommit 79d331cc4d3a4db1a5e69d8b2d5bb4c63ddc95c8[m
+Author: 오미영 <secuni0101@gmail.com>
+Date:   Tue Dec 15 09:56:34 2026 +0900
+
+    Update shop images
+    
+    Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
+
+[33mcommit 023e87059ab21931c108efd9e311493c434e1c11[m
+Author: 오미영 <secuni0101@gmail.com>
+Date:   Mon Dec 14 16:34:48 2026 +0900
+
+    프로젝트 작업 규칙 추가
+    
+    Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
+
+[33mcommit 0e32e7d4d65bb149081fb98fd48831bec6a658e7[m
+Author: 오미영 <secuni0101@gmail.com>
+Date:   Mon Dec 14 15:29:40 2026 +0900
+
+    상품 사진 폴더 정리
+    
+    Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
+
+[33mcommit 20bfa2453be2d0c427c38f6ee26f8c2c681b9a85[m
+Author: 오미영 <secuni0101@gmail.com>
+Date:   Mon Dec 14 15:15:13 2026 +0900
+
+    바람상점 첫 화면
+    
+    Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>
+
+[33mcommit 00d277a452eb8eb18d3dab8c433ae8b52431a814[m
+Author: AYOUNG2107 <ashiny0107@gmail.com>
+Date:   Tue Dec 15 09:37:18 2026 +0900
+
+    Delete OneDrive - 대한상공회의소 K-뉴딜 사업단/바탕 화면/vibe directory
+
+[33mcommit 0bb950cef0e8edb5cd007110becbb10bfb2b873d[m
+Author: AYoung2107 <ashiny@gmail.com>
+Date:   Tue Dec 15 09:27:10 2026 +0900
+
+    바람상점 첫화면
+
+[33mcommit 31c0d34e34a0c049eaa39638d35a3e1de2805505[m
+Author: AYoung2107 <ashiny@gmail.com>
+Date:   Tue Dec 15 09:20:41 2026 +0900
+
+    바람상점 첫화면
+
+[33mcommit 3623562ca0d3f8717b90690563fe312fbe5b273b[m
+Author: AYOUNG2107 <ashiny0107@gmail.com>
+Date:   Tue Dec 15 09:07:53 2026 +0900
+
+    Initial commit
