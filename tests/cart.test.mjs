@@ -18,7 +18,6 @@ test('잘못된 수량 변경은 기존 장바구니를 바꾸지 않음', () =>
 test('삭제하면 빈 장바구니', () => {  
   assert.deepEqual(removeItem([{ productId: 'P01', quantity: 2 }], 'P01'), []);  
 });
-
 const products = [
   { id: 'P01', name: '머그컵', price: 12000 },
   { id: 'P02', name: '에코백', price: 18000 },
