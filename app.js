@@ -2,7 +2,6 @@ import { filterProducts } from "./search.js";
 import { loadCart, saveCart } from "./storage.js";
 import {
   addItem,
-  isValidQuantity,
   MAX_QTY,
   MIN_QTY,
   removeItem,
@@ -201,39 +200,14 @@ async function loadProducts() {
             }
           });
           quantityInput.addEventListener("input", () => {
-            if (quantityInput.value !== "" && Number(quantityInput.value) > MAX_QTY) {
-              quantityInput.value = String(MAX_QTY);
-            }
-            if (quantityInput.value === "") {
-              return;
-            }
-
-            const quantity = Number(quantityInput.value);
-            if (!quantityInput.validity.valid || !isValidQuantity(quantity)) {
-              const currentItem = state.cart.find(
-                (cartItem) => cartItem.productId === item.productId,
-              );
-              if (currentItem) {
-                quantityInput.value = String(currentItem.quantity);
-              }
-              return;
-            }
-            update(() => setQuantity(state.cart, item.productId, quantity), false);
-          });
-          quantityInput.addEventListener("change", () => {
-            const quantity = Number(quantityInput.value);
             const currentItem = state.cart.find(
               (cartItem) => cartItem.productId === item.productId,
             );
-            if (currentItem && isValidQuantity(quantity) && currentItem.quantity === quantity) {
-              return;
-            }
-
-            const updated = update(() => setQuantity(state.cart, item.productId, quantity));
-            if (!updated) {
-              if (currentItem) {
-                quantityInput.value = String(currentItem.quantity);
-              }
+            if (currentItem) {
+              update(() => {
+                currentItem.quantity = parseInt(quantityInput.value, 10);
+                return state.cart;
+              }, false);
             }
           });
           const increaseButton = document.createElement("button");
